@@ -36,6 +36,7 @@ For the Workshop example we'll install [Enigma Protocol | Chapter 1](https://ste
     * [Tools](#tools)
     * [Health Check](#health-check)
     * [Preferences](#preferences)
+    * [Using The GameSpice App (Experimental)](#using-the-gamespice-app-experimental)
 * [Troubleshooting](#troubleshooting)
 * [Notes](#notes)
     * [Co-op Maps](#co-op-maps)
@@ -283,6 +284,24 @@ The **Tools** page lists external programs Vortex can launch alongside the game.
 
 1. **Where Vortex keeps mods before deploying**: The **Mod Staging Folder**. This must be on the **same drive as your game install**.
 2. **Symlink deployment needs administrator rights**: Portal 2 uses **Symlink Deployment**, which creates links in the game folder rather than copying files. It runs as administrator and asks permission every time it deploys. That's expected.
+
+### Using The GameSpice App (Experimental)
+[**GameSpice**](https://gamespice.net) is our **open source** gaming platform: games, mods, servers and addons. The [GameSpice App](https://gamespice.net/app) is its desktop home, and it manages mods with sandboxes (named mod sets per game, each with its own load order and deploy method). It is open source (GPL-3.0) at [github.com/gamespice-platform/app](https://github.com/gamespice-platform/app).
+
+**It is experimental and only partly tested.** **Portal 2 is not in its supported list yet** (adding a game is four small JSON files, no app code). Use it alongside the Steam Workshop and Vortex, not instead of it, and [report anything that breaks](https://github.com/gamespice-platform/app/issues).
+
+Portal 2 maps arrive through the Steam Workshop and standalone mods through `sourcemods`, and nothing in the app handles either yet, so keep using the methods above. The app is still useful for other games you mod and for its server browser with live latency.
+
+Install it:
+
+* **Linux**: one line, no root.
+
+```bash
+curl -fsSL https://gamespice.net/install.sh | sh
+```
+
+* **Windows**: `setup.exe` or `setup.msi` from the [releases page](https://github.com/gamespice-platform/app/releases). The portable build does not register the launcher or the `gs://` link handler.
+* **macOS**: the `.dmg` from the same releases page.
 
 ## Troubleshooting
 - **A subscribed map isn't in my queue.** Restart the game. Steam downloads Workshop content in the background and the queue is read at startup.
